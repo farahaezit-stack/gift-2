@@ -1,0 +1,93 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>for you 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--c:#c25274}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font-family:Tajawal,sans-serif;color:#5a3442;text-align:center;background:linear-gradient(#fff0f5,#fce4ec) fixed;overflow-x:hidden}
+h1,h2{font-family:Parisienne,Tajawal,cursive;color:var(--c);font-weight:400;font-size:2.4rem;margin:12px}
+section{max-width:420px;margin:auto;padding:44px 22px}
+.env{position:relative;width:min(320px,90%);height:210px;margin:30px auto;background:color-mix(in srgb,var(--c) 75%,#fff);border-radius:8px;box-shadow:0 14px 30px #0002;perspective:800px}
+.flap{position:absolute;inset:0 0 auto;height:125px;background:color-mix(in srgb,var(--c) 90%,#fff);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.open .flap{transform:rotateX(180deg)}
+.paper{position:absolute;inset:12px 20px;background:#fff;border-radius:8px;transition:transform .9s .6s;font-size:2rem;padding-top:20px}
+.open .paper{transform:translateY(-130px)}
+.front{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 70%,#fff);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.seal{position:absolute;left:calc(50% - 32px);top:90px;width:64px;height:64px;border-radius:50%;border:4px double #fff8;background:var(--c);color:#fff;font-size:28px;z-index:2}
+.open .seal{opacity:0}
+form{display:flex;gap:8px;max-width:300px;margin:auto;background:#fff;padding:6px;border-radius:40px}
+input{flex:1;min-width:0;border:0;text-align:center;font:inherit}
+button{font:inherit;cursor:pointer}
+.round{width:42px;height:42px;border-radius:50%;border:0;background:var(--c);color:#fff}
+.shake{animation:s .4s}@keyframes s{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+.letter{white-space:pre-line;line-height:2.1}
+#stack{display:grid;width:80%;margin:auto}
+#stack img{grid-area:1/1;width:100%;aspect-ratio:3/4;object-fit:cover;border:10px solid #fff;border-radius:8px;box-shadow:0 8px 24px #0003;transition:.4s;cursor:pointer}
+#stack img.out{transform:translateX(110%) rotate(12deg);opacity:0}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.count div,li{background:#fff;border-radius:16px;padding:14px 4px;box-shadow:0 6px 18px #0001}
+.count b{display:block;font-size:1.6rem;color:var(--c)}
+ul{list-style:none;padding:0 0 0 20px;border-left:3px solid var(--c);direction:ltr}
+li{margin:16px 0}li small{display:block}
+#player{position:fixed;bottom:16px;right:16px}
+.heart{position:fixed;bottom:-30px;color:var(--c);opacity:.25;animation:up 14s linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh)}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+</style>
+<section id="lock"><h1>for you</h1><p>كل اللي بينا هنا</p>
+<div class="env" id="env"><div class="paper">❤️</div><div class="front"></div><div class="flap"></div><button class="seal" id="seal" aria-label="افتح الظرف">♡</button></div>
+<form id="f"><input id="word" placeholder="secret word" autocomplete="off"><button class="round">➜</button></form>
+<p id="hint" role="status"></p></section>
+<main id="main" hidden>
+<section><h2 id="title"></h2><div>❤️</div><p class="letter" id="body"></p><div>⌄</div></section>
+<section id="ps"><h2>صورنا 😍</h2><div id="stack"></div></section>
+<section id="cs"><h2>بدايتنا</h2><div class="count" id="count"></div><p id="since" dir="ltr"></p><p>وكل ثانية بتعدي بنبسط اكتر اننا سوا</p></section>
+<section><ul id="tl"></ul><h2>بحبك ديما ❤️</h2><button onclick="location.reload()">Read it again ↻</button></section>
+</main>
+<button id="player" class="round" hidden aria-label="تشغيل أو إيقاف">❚❚</button>
+<audio id="au" loop></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+for (let i = 0; i < 12; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = '♥'; h.style.left = Math.random()*100 + '%'; h.style.animationDelay = -Math.random()*14 + 's'; document.body.append(h); }
+const slug = new URLSearchParams(location.search).get('g');
+let d;
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  try { d = await rpc('open_gift', { p_slug: slug, p_word: $('#word').value }); }
+  catch { return $('#hint').textContent = 'في مشكلة في الاتصال، جرب تاني'; }
+  if (!d) { $('#f').classList.remove('shake'); void $('#f').offsetWidth; $('#f').classList.add('shake'); return $('#hint').textContent = 'كلمة غلط. بعد 10 محاولات استنى 10 دقايق'; }
+  document.documentElement.style.setProperty('--c', d.color);
+  if (d.song) $('#au').src = d.song;
+  $('#f').hidden = true; $('#hint').textContent = 'tap the seal';
+};
+$('#seal').onclick = () => {
+  if (!d) return;
+  if (d.song) { $('#au').play(); $('#player').hidden = false; }
+  $('#env').classList.add('open'); d.opened || (d.opened = true, setTimeout(show, 1800));
+};
+$('#player').onclick = () => { const a = $('#au'); a.paused ? a.play() : a.pause(); $('#player').textContent = a.paused ? '▶' : '❚❚'; };
+function show() {
+  $('#lock').hidden = true; $('#main').hidden = false;
+  $('#title').textContent = d.title; $('#body').textContent = d.body;
+  const photos = d.photos || []; $('#ps').hidden = !photos.length;
+  photos.forEach((u, i) => {
+    const img = new Image(); img.src = u; img.alt = 'صورة';
+    img.style.rotate = (i % 2 ? 3 : -3) + 'deg'; img.style.zIndex = 100 - i;
+    img.onclick = () => { img.classList.add('out'); setTimeout(() => {
+      const all = [...$('#stack').children].sort((a, b) => b.style.zIndex - a.style.zIndex);
+      img.style.zIndex = all.at(-1).style.zIndex - 1; img.classList.remove('out'); }, 400); };
+    $('#stack').append(img);
+  });
+  (d.events || '').split('\n').filter(Boolean).forEach(line => {
+    const [t, date = ''] = line.split('|'); const li = el('li', t); li.append(el('small', date)); $('#tl').append(li);
+  });
+  $('#cs').hidden = !d.start; if (!d.start) return;
+  $('#since').textContent = 'since ' + d.start;
+  const tick = () => {
+    const s = Math.max(0, Math.floor((Date.now() - new Date(d.start + 'T00:00')) / 1000));
+    $('#count').replaceChildren(...[['DAYS', s/86400], ['HOURS', s/3600%24], ['MINS', s/60%60], ['SECS', s%60]].map(([n, v]) => {
+      const box = el('div', ''); box.append(el('b', Math.floor(v)), n); return box; }));
+  };
+  tick(); setInterval(tick, 1000);
+}
+</script>
