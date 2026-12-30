@@ -1,93 +1,30 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>for you 💌</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Parisienne&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff0f5"><title>For You | هدية من القلب</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--c:#c25274}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;font-family:Tajawal,sans-serif;color:#5a3442;text-align:center;background:linear-gradient(#fff0f5,#fce4ec) fixed;overflow-x:hidden}
-h1,h2{font-family:Parisienne,Tajawal,cursive;color:var(--c);font-weight:400;font-size:2.4rem;margin:12px}
-section{max-width:420px;margin:auto;padding:44px 22px}
-.env{position:relative;width:min(320px,90%);height:210px;margin:30px auto;background:color-mix(in srgb,var(--c) 75%,#fff);border-radius:8px;box-shadow:0 14px 30px #0002;perspective:800px}
-.flap{position:absolute;inset:0 0 auto;height:125px;background:color-mix(in srgb,var(--c) 90%,#fff);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
-.open .flap{transform:rotateX(180deg)}
-.paper{position:absolute;inset:12px 20px;background:#fff;border-radius:8px;transition:transform .9s .6s;font-size:2rem;padding-top:20px}
-.open .paper{transform:translateY(-130px)}
-.front{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 70%,#fff);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
-.seal{position:absolute;left:calc(50% - 32px);top:90px;width:64px;height:64px;border-radius:50%;border:4px double #fff8;background:var(--c);color:#fff;font-size:28px;z-index:2}
-.open .seal{opacity:0}
-form{display:flex;gap:8px;max-width:300px;margin:auto;background:#fff;padding:6px;border-radius:40px}
-input{flex:1;min-width:0;border:0;text-align:center;font:inherit}
-button{font:inherit;cursor:pointer}
-.round{width:42px;height:42px;border-radius:50%;border:0;background:var(--c);color:#fff}
-.shake{animation:s .4s}@keyframes s{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
-.letter{white-space:pre-line;line-height:2.1}
-#stack{display:grid;width:80%;margin:auto}
-#stack img{grid-area:1/1;width:100%;aspect-ratio:3/4;object-fit:cover;border:10px solid #fff;border-radius:8px;box-shadow:0 8px 24px #0003;transition:.4s;cursor:pointer}
-#stack img.out{transform:translateX(110%) rotate(12deg);opacity:0}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
-.count div,li{background:#fff;border-radius:16px;padding:14px 4px;box-shadow:0 6px 18px #0001}
-.count b{display:block;font-size:1.6rem;color:var(--c)}
-ul{list-style:none;padding:0 0 0 20px;border-left:3px solid var(--c);direction:ltr}
-li{margin:16px 0}li small{display:block}
-#player{position:fixed;bottom:16px;right:16px}
-.heart{position:fixed;bottom:-30px;color:var(--c);opacity:.25;animation:up 14s linear infinite;pointer-events:none}
-@keyframes up{to{transform:translateY(-110vh)}}
-@media(prefers-reduced-motion:reduce){.heart{display:none}}
-</style>
-<section id="lock"><h1>for you</h1><p>كل اللي بينا هنا</p>
-<div class="env" id="env"><div class="paper">❤️</div><div class="front"></div><div class="flap"></div><button class="seal" id="seal" aria-label="افتح الظرف">♡</button></div>
-<form id="f"><input id="word" placeholder="secret word" autocomplete="off"><button class="round">➜</button></form>
-<p id="hint" role="status"></p></section>
-<main id="main" hidden>
-<section><h2 id="title"></h2><div>❤️</div><p class="letter" id="body"></p><div>⌄</div></section>
-<section id="ps"><h2>صورنا 😍</h2><div id="stack"></div></section>
-<section id="cs"><h2>بدايتنا</h2><div class="count" id="count"></div><p id="since" dir="ltr"></p><p>وكل ثانية بتعدي بنبسط اكتر اننا سوا</p></section>
-<section><ul id="tl"></ul><h2>بحبك ديما ❤️</h2><button onclick="location.reload()">Read it again ↻</button></section>
-</main>
-<button id="player" class="round" hidden aria-label="تشغيل أو إيقاف">❚❚</button>
-<audio id="au" loop></audio>
+:root{--pink:#d86c8c;--deep:#c25274;--ink:#542737;--bg:#fff0f5;--soft:#fce4ec;--paper:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(155deg,var(--bg),var(--soft));color:var(--ink);font-family:Tajawal,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hearts{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.heart{position:absolute;bottom:-24px;color:#d86c8c55;font-size:16px;animation:float 13s linear infinite}@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}.shell{max-width:560px;margin:auto;padding:32px 22px 120px}.center{text-align:center}.script{font-family:'Dancing Script',cursive;direction:ltr}.eyebrow{font:600 27px 'Dancing Script',cursive;direction:ltr;color:var(--deep)}h1,h2,p{margin-top:0}.hero{min-height:82vh;display:grid;place-content:center;justify-items:center;gap:15px;text-align:center}.hero h1{font:600 40px 'Dancing Script',cursive;direction:ltr;margin:0}.hero p{margin:0;font-size:19px}.envelope{position:relative;width:min(320px,84vw);height:210px;margin:14px auto 8px;perspective:900px;cursor:pointer;filter:drop-shadow(0 16px 22px #7c345326)}.env-back,.env-front,.flap,.letter{position:absolute}.env-back{inset:12px 0 0;border-radius:10px;background:linear-gradient(140deg,#db809c,#c25274)}.env-front{inset:74px 0 0;z-index:3;background:linear-gradient(150deg,#df8ba4,#c25274);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:0 0 10px 10px}.flap{z-index:4;left:0;right:0;top:12px;height:112px;transform-origin:top;transition:transform .8s ease;background:#d67894;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}.seal{position:absolute;z-index:5;left:50%;top:111px;transform:translateX(-50%);display:grid;place-items:center;width:55px;height:55px;border-radius:50%;color:white;background:radial-gradient(circle at 34% 28%,#eb9eb4,#bb4c70 65%,#a63e61);box-shadow:0 4px 9px #8e2c4d48;font-size:25px;transition:.4s}.seal::before{content:'♥';animation:pulse 2s infinite}@keyframes pulse{50%{scale:1.07}}.letter{z-index:2;inset:16px 7% auto;height:178px;border-radius:10px;background:white;display:grid;place-content:center;opacity:0;transform:translateY(14px) scale(.92);transition:opacity .6s,transform .8s;box-shadow:0 8px 20px #7d34421c}.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope.open .seal{opacity:0;transform:translateX(-50%) scale(.4)}.envelope.open .letter{opacity:1;transform:translateY(-145px) scale(1.05)}.tap{color:var(--deep);animation:pulse 1.5s infinite}.field{width:min(100%,320px);display:flex;gap:9px;padding:8px;background:white;border:1px solid #efc3d0;border-radius:999px;box-shadow:0 6px 22px #ae54751a}.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:7px 13px;color:var(--ink);direction:ltr;text-align:left}.round,.primary{border:0;color:white;background:var(--pink);border-radius:999px}.round{width:42px;height:42px;font-size:20px}.primary{padding:11px 19px}.wrong{animation:shake .35s}@keyframes shake{25%{transform:translateX(7px)}50%{transform:translateX(-7px)}75%{transform:translateX(5px)}}.hidden{display:none!important}.section{margin:74px 0;text-align:center}.section h2{font-size:26px;margin-bottom:16px}.message{background:white;border-radius:20px;padding:30px 24px;box-shadow:0 12px 32px #813a5515;line-height:2;font-size:19px;white-space:pre-wrap}.down{display:inline-block;margin-top:18px;color:var(--deep);font-size:25px;text-decoration:none}.music{position:fixed;right:16px;bottom:17px;z-index:20;display:flex;align-items:center;gap:12px;border:1px solid #eab4c5;border-radius:999px;padding:9px 15px;background:#fffdfdf0;box-shadow:0 9px 30px #70324a20;transition:all .35s}.music.compact{width:48px;height:48px;justify-content:center;padding:0;overflow:hidden}.music button{border:0;background:none;color:var(--deep);font-weight:bold}.bars{display:flex;align-items:center;gap:3px;height:19px}.bars i{display:block;width:3px;height:7px;border-radius:4px;background:var(--pink)}.music.playing .bars i{animation:eq .6s ease-in-out infinite alternate}.music.playing .bars i:nth-child(2){animation-delay:-.3s}.music.playing .bars i:nth-child(3){animation-delay:-.45s}@keyframes eq{to{height:18px}}.stack{position:relative;width:230px;height:285px;margin:28px auto 0;touch-action:pan-y}.video-frame{max-width:360px;margin:18px auto 0;padding:7px;border-radius:19px;background:#fff;box-shadow:0 10px 28px #87395320}.video-frame video{display:block;width:100%;max-height:205px;aspect-ratio:16/9;object-fit:contain;background:#24171d;border-radius:14px}.video-caption{font-size:13px;color:#8b6878;margin-top:9px}.photo{position:absolute;inset:0;border:10px solid white;border-bottom-width:42px;border-radius:6px;background:linear-gradient(135deg,#f5c7d4,#f9e6ed);box-shadow:0 10px 28px #87395326;overflow:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .35s;cursor:grab}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo span{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font:600 17px 'Dancing Script',cursive;color:#754354}.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;direction:ltr;margin:20px 0}.time{background:white;border:1px solid #f2c8d5;border-radius:15px;padding:12px 5px;box-shadow:0 5px 18px #88415a12}.time b{display:block;font:600 27px 'Dancing Script',cursive;color:var(--deep)}.time small{font-size:11px;letter-spacing:1px}.since{font:500 18px 'Dancing Script',cursive;direction:ltr}.timeline{position:relative;text-align:right;padding:6px 0}.timeline::before{content:'';position:absolute;right:19px;top:6px;bottom:6px;width:2px;background:#eab2c4}.event{position:relative;margin:0 0 16px;padding-right:52px}.stamp{position:absolute;right:4px;top:13px;width:32px;height:32px;border-radius:50%;background:#d86c8c;color:#fff;display:grid;place-items:center}.event article{background:white;border-radius:17px;padding:15px 17px;box-shadow:0 8px 22px #823d5315}.event time{display:block;margin-top:7px;color:#a06479;font:500 15px 'Dancing Script',cursive;direction:ltr;text-align:left}.end{padding:32px 0 16px}.end .seal{position:static;transform:none;margin:0 auto 20px;width:46px;height:46px}.again{border:1px solid #d86c8c;color:#bd4c70;background:#fff;border-radius:999px;padding:10px 18px;margin-top:10px}.small{font-size:13px;color:#8b6878;line-height:1.6}@media(max-width:380px){.shell{padding-inline:16px}.hero h1{font-size:35px}.counter{gap:5px}.time b{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body><div class="hearts" id="hearts"></div><main class="shell">
+<section class="hero" id="lock"><h1>for you</h1><p>كل الي بينا هنا</p><div class="envelope" id="env" aria-label="ظرف مقفول"><div class="env-back"></div><div class="letter">♥</div><div class="flap"></div><div class="env-front"></div><div class="seal"></div></div><div class="field" id="secret"><input type="password" autocomplete="off" placeholder="secret word" aria-label="secret word"><button class="round" type="button" aria-label="متابعة">➜</button></div><div class="tap hidden" id="tap">tap the seal</div><p class="small" id="connection" role="status"></p></section>
+<div id="gift" class="hidden"><section class="section" id="letter"><div class="eyebrow">my fav person</div><div class="eyebrow">♡</div><div class="message" id="body"></div><a class="down" href="#photos" aria-label="انزل للصور">⌄</a></section><section class="section" id="photos"><h2>صورنا 😍</h2><p class="small">اسحب الصورة أو اضغط عليها</p><div class="stack" id="stack"></div><section class="section hidden" id="videosSection" style="margin:28px 0 0"><h2>فيديوهاتنا</h2><div id="videosList"></div></section></section><section class="section" id="since"><div class="eyebrow">♡</div><h2>بدايتنا</h2><div class="counter" id="counter"></div><div class="since" id="sinceDate"></div><p>وكل ثانية بتعدي بنبسط اكتر اننا سوا</p></section><section class="section"><h2>حكاياتنا</h2><div class="timeline" id="timeline"></div></section><footer class="section end"><div class="seal"></div><h2>بحبك ديما ❤️</h2><button class="again" id="again">Read it again ↻</button></footer></div></main>
+<div class="music compact hidden" id="music"><button id="expand" aria-label="إظهار مشغل الصوت">♡</button><span id="musicwide" class="hidden"><span class="bars"><i></i><i></i><i></i></span><span>1 / 1</span><button id="play" aria-label="تشغيل أو إيقاف">▶</button><button id="shrink" aria-label="تصغير المشغل">⌄</button></span></div><audio id="audio" loop preload="none"></audio>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
-for (let i = 0; i < 12; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = '♥'; h.style.left = Math.random()*100 + '%'; h.style.animationDelay = -Math.random()*14 + 's'; document.body.append(h); }
-const slug = new URLSearchParams(location.search).get('g');
-let d;
-const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
-$('#f').onsubmit = async e => {
-  e.preventDefault();
-  try { d = await rpc('open_gift', { p_slug: slug, p_word: $('#word').value }); }
-  catch { return $('#hint').textContent = 'في مشكلة في الاتصال، جرب تاني'; }
-  if (!d) { $('#f').classList.remove('shake'); void $('#f').offsetWidth; $('#f').classList.add('shake'); return $('#hint').textContent = 'كلمة غلط. بعد 10 محاولات استنى 10 دقايق'; }
-  document.documentElement.style.setProperty('--c', d.color);
-  if (d.song) $('#au').src = d.song;
-  $('#f').hidden = true; $('#hint').textContent = 'tap the seal';
-};
-$('#seal').onclick = () => {
-  if (!d) return;
-  if (d.song) { $('#au').play(); $('#player').hidden = false; }
-  $('#env').classList.add('open'); d.opened || (d.opened = true, setTimeout(show, 1800));
-};
-$('#player').onclick = () => { const a = $('#au'); a.paused ? a.play() : a.pause(); $('#player').textContent = a.paused ? '▶' : '❚❚'; };
-function show() {
-  $('#lock').hidden = true; $('#main').hidden = false;
-  $('#title').textContent = d.title; $('#body').textContent = d.body;
-  const photos = d.photos || []; $('#ps').hidden = !photos.length;
-  photos.forEach((u, i) => {
-    const img = new Image(); img.src = u; img.alt = 'صورة';
-    img.style.rotate = (i % 2 ? 3 : -3) + 'deg'; img.style.zIndex = 100 - i;
-    img.onclick = () => { img.classList.add('out'); setTimeout(() => {
-      const all = [...$('#stack').children].sort((a, b) => b.style.zIndex - a.style.zIndex);
-      img.style.zIndex = all.at(-1).style.zIndex - 1; img.classList.remove('out'); }, 400); };
-    $('#stack').append(img);
-  });
-  (d.events || '').split('\n').filter(Boolean).forEach(line => {
-    const [t, date = ''] = line.split('|'); const li = el('li', t); li.append(el('small', date)); $('#tl').append(li);
-  });
-  $('#cs').hidden = !d.start; if (!d.start) return;
-  $('#since').textContent = 'since ' + d.start;
-  const tick = () => {
-    const s = Math.max(0, Math.floor((Date.now() - new Date(d.start + 'T00:00')) / 1000));
-    $('#count').replaceChildren(...[['DAYS', s/86400], ['HOURS', s/3600%24], ['MINS', s/60%60], ['SECS', s%60]].map(([n, v]) => {
-      const box = el('div', ''); box.append(el('b', Math.floor(v)), n); return box; }));
-  };
-  tick(); setInterval(tick, 1000);
-}
-</script>
+const db=supabase.createClient(APP_CONFIG.supabaseUrl,APP_CONFIG.supabaseAnonKey);
+async function rpc(f,a){const{data,error}=await db.rpc(f,a);if(error)throw error;return data}
+function boot(sample){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelector('#body').textContent=sample.letterBody||'';if(sample.letterTitle)document.querySelector('#letter .eyebrow').textContent=sample.letterTitle;for(const item of sample.timeline||[]){const row=document.createElement('div');row.className='event';const stamp=document.createElement('span');stamp.className='stamp';stamp.textContent='♥';const card=document.createElement('article');const title=document.createElement('div');title.textContent=item.title;card.append(title);if(item.date){const date=document.createElement('time');date.textContent=item.date;card.append(date)}row.append(stamp,card);document.querySelector('#timeline').append(row)}
+const start=new Date((sample.startDate||new Date().toISOString().slice(0,10))+'T00:00:00');document.querySelector('#sinceDate').textContent='since '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(start);function tick(){const sec=Math.max(0,Math.floor((Date.now()-start.getTime())/1000)),v=[Math.floor(sec/86400),Math.floor(sec/3600)%24,Math.floor(sec/60)%60,sec%60],labels=['DAYS','HOURS','MINS','SECS'];document.querySelector('#counter').replaceChildren(...v.map((n,i)=>{const box=document.createElement('div');box.className='time';const number=document.createElement('b');number.textContent=String(n).padStart(i?2:1,'0');const label=document.createElement('small');label.textContent=labels[i];box.append(number,label);return box}))}tick();setInterval(tick,1000);
+const photos=sample.photos||[],videos=(sample.videos||[]).slice(0,3);const stack=document.querySelector('#stack');let photoIndex=0,dragX=null;function drawPhotos(){stack.replaceChildren();if(!photos.length){const card=document.createElement('div');card.className='photo';card.style.display='grid';card.style.placeItems='center';card.textContent='صوركم هتظهر هنا';stack.append(card);return}photos.slice(photoIndex).concat(photos.slice(0,photoIndex)).slice(0,7).reverse().forEach((url,n)=>{const card=document.createElement('div');card.className='photo';card.style.transform='rotate('+((n%2?1:-1)*(n+2))+'deg) translateY('+(-n*2)+'px)';card.style.zIndex=String(n+1);const img=document.createElement('img');img.src=url;img.alt='صورة من ذكرياتنا';card.append(img);card.onpointerdown=e=>{dragX=e.clientX;card.setPointerCapture(e.pointerId)};card.onpointerup=e=>{if(dragX!==null){const moved=Math.abs(e.clientX-dragX);dragX=null;if(moved>12||n===photos.length-1){photoIndex=(photoIndex+1)%photos.length;drawPhotos()}}};stack.append(card)})}drawPhotos();
+const audio=document.querySelector('#audio'),videoList=document.querySelector('#videosList'),videoSection=document.querySelector('#videosSection');
+let activeVideo=null,resumeAudioAfterVideo=false,switchingVideo=false;
+function restoreAudio(){if(activeVideo||switchingVideo)return;if(resumeAudioAfterVideo&&audio.src){audio.play().catch(()=>{});}resumeAudioAfterVideo=false}
+function drawVideos(){videoList.replaceChildren();videoSection.classList.toggle('hidden',!videos.length);videos.slice(0,3).forEach((source,index)=>{const frame=document.createElement('div');frame.className='video-frame';const player=document.createElement('video');player.controls=true;player.playsInline=true;player.preload='metadata';player.src=source;player.setAttribute('aria-label','فيديو من ذكرياتنا '+(index+1));const caption=document.createElement('p');caption.className='video-caption';caption.textContent='فيديو '+(index+1)+' من ذكرياتنا';frame.append(player,caption);videoList.append(frame);player.addEventListener('play',()=>{if(!activeVideo)resumeAudioAfterVideo=!audio.paused;switchingVideo=true;for(const other of videoList.querySelectorAll('video'))if(other!==player)other.pause();switchingVideo=false;activeVideo=player;if(!audio.paused)audio.pause()});const finish=()=>{if(activeVideo===player){activeVideo=null;restoreAudio()}};player.addEventListener('pause',finish);player.addEventListener('ended',finish);if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.target===player&&!entry.isIntersecting&&activeVideo===player)player.pause()},{threshold:.15});observer.observe(player)}})}
+drawVideos();
+const env=document.querySelector('#env'),secret=document.querySelector('#secret'),tap=document.querySelector('#tap');env.onclick=()=>{if(!secret.classList.contains('hidden'))return;tap.classList.add('hidden');env.classList.add('open');const audio=document.querySelector('#audio');if(sample.audioSrc){audio.src=sample.audioSrc;audio.play().catch(()=>{})}setTimeout(()=>{document.querySelector('#lock').classList.add('hidden');document.querySelector('#gift').classList.remove('hidden');document.querySelector('#music').classList.remove('hidden')},reduce?0:720)};
+document.querySelector('#play').onclick=()=>{if(activeVideo){switchingVideo=true;activeVideo.pause();activeVideo=null;switchingVideo=false;resumeAudioAfterVideo=false}if(audio.paused)audio.play().catch(()=>{});else audio.pause()};function sync(){const a=document.querySelector('#audio');document.querySelector('#play').textContent=a.paused?'▶':'Ⅱ';document.querySelector('#music').classList.toggle('playing',!a.paused)}document.querySelector('#audio').addEventListener('play',sync);document.querySelector('#audio').addEventListener('pause',sync);document.querySelector('#expand').onclick=()=>{document.querySelector('#music').classList.remove('compact');document.querySelector('#musicwide').classList.remove('hidden')};document.querySelector('#shrink').onclick=()=>{document.querySelector('#music').classList.add('compact');document.querySelector('#musicwide').classList.add('hidden')};document.querySelector('#again').onclick=()=>{switchingVideo=true;for(const video of videoList.querySelectorAll('video')){video.pause();video.currentTime=0}activeVideo=null;resumeAudioAfterVideo=false;switchingVideo=false;const a=document.querySelector('#audio');a.pause();a.currentTime=0;env.classList.remove('open');document.querySelector('#gift').classList.add('hidden');document.querySelector('#music').classList.add('hidden','compact');secret.classList.remove('hidden');document.querySelector('#lock').classList.remove('hidden');window.scrollTo({top:0,behavior:reduce?'instant':'smooth'})};}
+for(let i=0;i<17;i++){const h=document.createElement('span');h.className='heart';h.textContent='♡';h.style.left=Math.random()*100+'%';h.style.animationDelay=-Math.random()*14+'s';h.style.animationDuration=10+Math.random()*10+'s';document.querySelector('#hearts').append(h)}
+
+const slug=new URLSearchParams(location.search).get('g'),btn=document.querySelector('#secret button'),input=document.querySelector('#secret input'),note=document.querySelector('#connection');let booted=false;
+if(!slug)note.textContent='افتح الرابط اللي وصلك مع الهدية';
+btn.onclick=async()=>{if(!slug)return;btn.disabled=true;try{const d=await rpc('open_gift',{p_slug:slug,p_word:input.value});const s=document.querySelector('#secret');if(!d){s.classList.remove('wrong');void s.offsetWidth;s.classList.add('wrong');note.textContent='كلمة غلط. بعد 10 محاولات استنى 10 دقايق'}else{if(!booted){boot(d);booted=true;if(d.color)for(const v of['--pink','--deep'])document.documentElement.style.setProperty(v,d.color)}note.textContent='';input.value='';s.classList.add('hidden');document.querySelector('#tap').classList.remove('hidden')}}catch(e){note.textContent='مشكلة في الاتصال، جرب تاني'}btn.disabled=false};
+input.onkeydown=e=>{if(e.key==='Enter')btn.click()};
+</script></body></html>

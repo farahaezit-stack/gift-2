@@ -1,4 +1,4 @@
-// حط بيانات مشروعك من Supabase > Project Settings > API
-window.db = supabase.createClient('https://YOUR-PROJECT.supabase.co', 'YOUR-ANON-KEY');
-window.$ = s => document.querySelector(s);
-window.rpc = async (fn, args) => { const { data, error } = await db.rpc(fn, args); if (error) throw error; return data; };
+window.APP_CONFIG = {
+  supabaseUrl: "https://igtjocuwjoppotoepdur.supabase.co",
+  supabaseAnonKey: "sb_publishable_VWriae-BeyH0kEjaAddaoA_0i0t0aif"
+};
