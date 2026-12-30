@@ -14,7 +14,7 @@ function boot(sample){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelector('#body').textContent=sample.letterBody||'';if(sample.letterTitle)document.querySelector('#letter .eyebrow').textContent=sample.letterTitle;for(const item of sample.timeline||[]){const row=document.createElement('div');row.className='event';const stamp=document.createElement('span');stamp.className='stamp';stamp.textContent='♥';const card=document.createElement('article');const title=document.createElement('div');title.textContent=item.title;card.append(title);if(item.date){const date=document.createElement('time');date.textContent=item.date;card.append(date)}row.append(stamp,card);document.querySelector('#timeline').append(row)}
 const start=new Date((sample.startDate||new Date().toISOString().slice(0,10))+'T00:00:00');document.querySelector('#sinceDate').textContent='since '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(start);function tick(){const sec=Math.max(0,Math.floor((Date.now()-start.getTime())/1000)),v=[Math.floor(sec/86400),Math.floor(sec/3600)%24,Math.floor(sec/60)%60,sec%60],labels=['DAYS','HOURS','MINS','SECS'];document.querySelector('#counter').replaceChildren(...v.map((n,i)=>{const box=document.createElement('div');box.className='time';const number=document.createElement('b');number.textContent=String(n).padStart(i?2:1,'0');const label=document.createElement('small');label.textContent=labels[i];box.append(number,label);return box}))}tick();setInterval(tick,1000);
 const photos=sample.photos||[],videos=(sample.videos||[]).slice(0,3);const stack=document.querySelector('#stack');let photoIndex=0,dragX=null;function drawPhotos(){stack.replaceChildren();if(!photos.length){stack.textContent='صوركم هتظهر هنا';return}
-let order=photos.map(u=>{const c=document.createElement('div');c.className='photo';const i=new Image();i.src=u;i.alt='صورة من ذكرياتنا';i.draggable=false;c.style.background='center/cover url("'+u+'")';c.append(i);stack.append(c);return c}),busy=false;
+let order=photos.map(u=>{const c=document.createElement('div');c.className='photo';const i=new Image();i.src=u;i.alt='صورة من ذكرياتنا';i.draggable=false;c.append(i);stack.append(c);return c}),busy=false;
 const tilt=[0,5,-5,8,-8,3,-3],lay=()=>order.forEach((c,i)=>{c.style.zIndex=order.length-i;c.style.transform='rotate('+tilt[i%7]+'deg)'});lay();
 order.forEach(c=>{c.onpointerdown=e=>{if(c!==order[0]||busy)return;dragX=e.clientX;c.style.transition='none';c.setPointerCapture(e.pointerId)};
 c.onpointermove=e=>{if(dragX===null||c!==order[0])return;const x=e.clientX-dragX;c.style.transform='translateX('+x+'px) rotate('+x/18+'deg)'};
@@ -59,6 +59,6 @@ document.querySelectorAll('#since>*,#since~section h2,.event,footer>*').forEach(
 .env-back,.env-front{background:linear-gradient(145deg,color-mix(in srgb,var(--deep) 72%,#fff),var(--deep))}
 .flap{background:color-mix(in srgb,var(--deep) 75%,#fff)}
 .seal{background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--deep) 55%,#fff),var(--deep) 65%)}</style><style>html,body{overflow-x:hidden;max-width:100%}
-.stack{width:min(290px,76vw);height:auto;aspect-ratio:4/5}
-.stack .photo{box-sizing:border-box;-webkit-user-select:none;-webkit-touch-callout:none}
-.stack .photo img{position:absolute;inset:0;background:#fff6;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}</style></body></html>
+.stack{width:min(290px,76vw);height:min(362px,95vw)}
+.stack .photo{box-sizing:border-box;background:var(--soft);-webkit-user-select:none;-webkit-touch-callout:none;-webkit-backface-visibility:hidden;will-change:transform}
+.stack .photo img{position:absolute;top:0;left:0;background:transparent}</style></body></html>
