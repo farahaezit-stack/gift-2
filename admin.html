@@ -1,13 +1,9 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الأدمن</title><style>body{font-family:Tahoma,sans-serif;background:#fff0f5;color:#4a2a35;max-width:460px;margin:auto;padding:20px}input,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #e8b4c3;border-radius:12px}button{background:#c25274;color:#fff;border:0;cursor:pointer}input[type=color]{height:48px;padding:4px}label{display:block;margin-top:10px}pre{white-space:pre-wrap;user-select:all;background:#fff;padding:12px;border-radius:12px}</style>
-<h2>عميل جديد</h2>
-<input id="a" type="password" placeholder="كلمة سر الأدمن"><input id="n" placeholder="اسم العميل">
-<button id="go">إنشاء عميل</button><pre id="out"></pre>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Love Studio</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff0f5,#fce4ec);color:#542737;font-family:Tajawal,sans-serif}.wrap{max-width:620px;margin:auto;padding:36px 18px}.script{font:600 30px 'Dancing Script',cursive;color:#c25274}.card{margin-top:20px;background:white;border-radius:20px;padding:23px;box-shadow:0 12px 35px #81395114}label{display:grid;gap:7px;margin:14px 0}input{font:inherit;border:1px solid #edc3d1;border-radius:12px;padding:11px;color:#542737}button{border:0;border-radius:999px;background:#d86c8c;color:white;padding:11px 19px;font:inherit}.disabled{opacity:.55}.result{padding:12px;border-radius:12px;background:#fff7fa;margin-top:15px}small{color:#856777;line-height:1.6}
+</style></head><body><main class="wrap"><div class="script">a little love, made for you</div><h1>لوحة الأدمن</h1><section class="card"><label>باسورد الأدمن<input id="a" type="password" placeholder="كلمة سر الأدمن" autocomplete="off"></label><label>اسم العميل<input id="n" placeholder="اسم العميل"></label><button id="go">إنشاء عميل</button><div class="result"><small id="out" style="white-space:pre-wrap;user-select:all;word-break:break-all">هنا هيظهر رابط العميل وباسورده.</small></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
-$('#go').onclick = async () => {
-  try {
-    const r = await rpc('admin_create', { p_admin: $('#a').value, p_name: $('#n').value });
-    $('#out').textContent = r ? 'لينك تصميم هديتك:\n' + new URL('studio.html?c=' + r.code, location) + '\nالباسورد: ' + r.password : 'كلمة سر الأدمن غلط';
-  } catch (e) { $('#out').textContent = e.message; }
-};
-</script>
+const db=supabase.createClient(APP_CONFIG.supabaseUrl,APP_CONFIG.supabaseAnonKey);
+async function rpc(f,a){const{data,error}=await db.rpc(f,a);if(error)throw error;return data}
+const $=s=>document.querySelector(s);
+$('#go').onclick=async()=>{$('#go').disabled=true;try{const r=await rpc('admin_create',{p_admin:$('#a').value,p_name:$('#n').value});$('#out').textContent=r?'رابط العميل:\n'+new URL('studio.html?c='+r.code,location.href)+'\nالباسورد: '+r.password:'كلمة سر الأدمن غلط'}catch(e){$('#out').textContent='خطأ: '+e.message}$('#go').disabled=false};
+</script></body></html>
