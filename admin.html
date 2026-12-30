@@ -1,15 +1,28 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Love Studio</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff0f5,#fce4ec);color:#542737;font-family:Tajawal,sans-serif}.wrap{max-width:620px;margin:auto;padding:36px 18px}.script{font:600 30px 'Dancing Script',cursive;color:#c25274}.card{margin-top:20px;background:white;border-radius:20px;padding:23px;box-shadow:0 12px 35px #81395114}label{display:grid;gap:7px;margin:14px 0}input{font:inherit;border:1px solid #edc3d1;border-radius:12px;padding:11px;color:#542737}button{border:0;border-radius:999px;background:#d86c8c;color:white;padding:11px 19px;font:inherit}.disabled{opacity:.55}.result{padding:12px;border-radius:12px;background:#fff7fa;margin-top:15px}small{color:#856777;line-height:1.6}
-</style></head><body><main class="wrap"><div class="script">a little love, made for you</div><h1>لوحة الأدمن</h1><section class="card"><label>باسورد الأدمن<input id="a" type="password" placeholder="كلمة سر الأدمن" autocomplete="off"></label><label>اسم العميل<input id="n" placeholder="اسم العميل"></label><button id="go">إنشاء عميل</button><div class="result"><small id="out" style="white-space:pre-wrap;user-select:all;word-break:break-all">هنا هيظهر رابط العميل وباسورده.</small></div></section><section class="card"><button id="list">عرض العملاء</button><div id="rows"></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الأدمن</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:760px;padding:24px 16px;background:#fff0f5;color:#542737;font-family:Tahoma,sans-serif}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #81395114;word-break:break-all}input{font:inherit;padding:10px;border:1px solid #edc3d1;border-radius:10px;margin:4px;max-width:100%}button{font:inherit;border:0;border-radius:99px;background:#c25274;color:#fff;padding:9px 16px;margin:4px;cursor:pointer}.del{background:#8b2942}small{color:#856777}
+</style></head><body><h1>لوحة الأدمن</h1>
+<div class="card"><input id="a" type="password" placeholder="باسورد الأدمن"><button id="list">دخول / تحديث</button></div>
+<div class="card"><input id="n" placeholder="اسم العميل"><input id="q" type="number" min="1" max="100" value="1" style="width:90px" aria-label="عدد الهدايا"> هدية<button id="go">إنشاء عميل</button><div id="out"></div></div>
+<input id="find" placeholder="ابحث باسم العميل" style="width:100%"><div id="rows"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
 const db=supabase.createClient(APP_CONFIG.supabaseUrl,APP_CONFIG.supabaseAnonKey);
 async function rpc(f,a){const{data,error}=await db.rpc(f,a);if(error)throw error;return data}
-const $=s=>document.querySelector(s);
-$('#go').onclick=async()=>{$('#go').disabled=true;try{const r=await rpc('admin_create',{p_admin:$('#a').value,p_name:$('#n').value});$('#out').textContent=r?'رابط العميل:\n'+new URL('studio.html?c='+r.code,location.href)+'\nالباسورد: '+r.password:'كلمة سر الأدمن غلط'}catch(e){$('#out').textContent='خطأ: '+e.message}$('#go').disabled=false};
-
-function btn(text,fn){const b=document.createElement('button');b.textContent=text;b.style.margin='4px';b.onclick=async()=>{try{await fn()}catch(e){alert('خطأ: '+e.message)}};return b}
-async function load(){const list=await rpc('admin_list',{p_admin:$('#a').value}),root=$('#rows');root.replaceChildren();if(!list){root.textContent='كلمة سر الأدمن غلط';return}if(!list.length)root.textContent='مفيش عملاء لسه';
-for(const c of list){const row=document.createElement('div');row.style.cssText='border-top:1px solid #edc3d1;padding:10px 0;word-break:break-all';const name=document.createElement('b');name.textContent=(c.name||'بدون اسم')+(c.ready?' ✅':' (لسه متحفظتش)');const info=document.createElement('p');info.style.userSelect='all';info.textContent='العميل: '+new URL('studio.html?c='+c.code,location.href).href;const gift=document.createElement('p');gift.style.userSelect='all';gift.textContent='الهدية: '+new URL('index.html?g='+c.slug,location.href).href;
-row.append(name,info,gift,btn('باسورد جديد',async()=>{if(!confirm('تغيير باسورد '+c.name+'؟'))return;const p=await rpc('admin_reset',{p_admin:$('#a').value,p_code:c.code});if(p)prompt('الباسورد الجديد (انسخه):',p)}),btn('مسح',async()=>{if(!confirm('مسح '+c.name+' وهديته نهائي؟'))return;await rpc('admin_delete',{p_admin:$('#a').value,p_code:c.code});await load()}));root.append(row)}}
-$('#list').onclick=async()=>{try{await load()}catch(e){$('#rows').textContent='خطأ: '+e.message}};
+const $=s=>document.querySelector(s),pw=()=>$('#a').value,url=p=>new URL(p,location.href).href;
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent&&parent.append(e);return e}
+function btn(t,p,fn){const b=el('button',t,p);b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){alert('خطأ: '+e.message)}b.disabled=false};return b}
+const copy=(t,text,p)=>btn(t,p,async b=>{await navigator.clipboard.writeText(text);b.textContent='اتنسخ ✓'});
+function creds(box,code,pass){box.replaceChildren();const m='رابط التصميم: '+url('studio.html?c='+code)+'\nالباسورد: '+pass;el('p',m,box).style.whiteSpace='pre-wrap';copy('نسخ الرسالة للعميل',m,box)}
+let clients=[];
+async function load(){const list=await rpc('admin_list',{p_admin:pw()});if(!list){$('#rows').textContent='كلمة سر الأدمن غلط';return}clients=list;draw()}
+function draw(){const root=$('#rows');root.replaceChildren();el('p','عدد العملاء: '+clients.length,root);
+for(const c of clients.filter(c=>(c.name||'').includes($('#find').value))){const card=el('div','',root);card.className='card';el('h3',c.name||'بدون اسم',card);el('small','استخدم '+c.gifts.length+' من '+c.quota+' هدية',card);
+const row=el('div','',card),q=el('input','',row);q.type='number';q.min=1;q.value=c.quota;q.style.width='90px';btn('حفظ العدد',row,async()=>{await rpc('admin_quota',{p_admin:pw(),p_code:c.code,p_quota:+q.value||1});await load()});
+copy('نسخ رابط التصميم',url('studio.html?c='+c.code),row);const box=el('div','',card);
+c.gifts.forEach((g,i)=>copy('هدية '+(i+1)+(g.ready?' ✅':' (فاضية)'),url('index.html?g='+g.slug),card));
+btn('باسورد جديد',card,async()=>{if(!confirm('تغيير الباسورد؟'))return;const p=await rpc('admin_reset',{p_admin:pw(),p_code:c.code});if(p)creds(box,c.code,p)});
+btn('مسح',card,async()=>{if(!confirm('مسح '+c.name+' وكل هداياه؟'))return;await rpc('admin_delete',{p_admin:pw(),p_code:c.code});await load()}).className='del'}}
+$('#find').oninput=draw;
+$('#list').onclick=()=>load().catch(e=>$('#rows').textContent='خطأ: '+e.message);
+$('#go').onclick=async()=>{try{const r=await rpc('admin_create',{p_admin:pw(),p_name:$('#n').value});if(!r){$('#out').textContent='كلمة سر الأدمن غلط';return}await rpc('admin_quota',{p_admin:pw(),p_code:r.code,p_quota:+$('#q').value||1});creds($('#out'),r.code,r.password);await load()}catch(e){$('#out').textContent='خطأ: '+e.message}};
 </script></body></html>

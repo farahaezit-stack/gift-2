@@ -24,4 +24,24 @@ const ok=await rpc('client_save',{p_code:$('#code').value.trim(),p_pass:pass,p_w
 if(!ok)throw new Error('الدخول انتهى، حدثي الصفحة');isNew=false;link=new URL('index.html?g='+slug,location.href).href;msg.textContent='اتحفظت. رابط الهدية: '+link;$('#copy').classList.remove('hidden')}catch(e){msg.textContent='الحفظ فشل: '+e.message}$('#save').disabled=false};
 $('#noSong').onclick=()=>{song='';const p=$('#player');p.pause();p.removeAttribute('src');p.classList.add('hidden');$('#audio').value=''};
 $('#copy').onclick=()=>navigator.clipboard.writeText(link);
+</script><script>
+const enter0=$('#enter').onclick,qs=new URLSearchParams(location.search);
+$('#enter').onclick=async()=>{try{const main=qs.get('c')||$('#code').value.trim(),pw=$('#pass').value.trim(),a={p_code:main,p_pass:pw},info=await rpc('client_gifts',a);if(!info){$('#loginMsg').textContent='الكود أو الباسورد غلط';return}
+const cur=(info.gifts.find(g=>g.code===qs.get('g'))||info.gifts[0]).code;$('#code').value=cur;await enter0();sessionStorage.setItem('pw:'+main,pw);
+const bar=document.createElement('section');bar.className='card row';const add=(t,on,fn)=>{const b=document.createElement('button');b.className=on?'btn':'btn ghost';b.textContent=t;b.onclick=fn;bar.append(b)},go=c=>location.search='?c='+main+'&g='+c;
+info.gifts.forEach((g,i)=>add('هدية '+(i+1),g.code===cur,()=>go(g.code)));const left=info.quota-info.gifts.length;
+if(left>0)add('+ هدية جديدة (باقي '+left+')',false,async()=>{const c=await rpc('client_new_gift',a);if(c)go(c)});$('#editor').prepend(bar)}catch(e){$('#loginMsg').textContent='خطأ: '+e.message}};
+const saved=sessionStorage.getItem('pw:'+qs.get('c'));if(saved){$('#pass').value=saved;$('#enter').click()}
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const themes=[['وردي','#c25274'],['أحمر','#a8243f'],['بنفسجي','#7a4fa3'],['أزرق','#3b6ea8'],['أخضر','#3f7d65'],['ذهبي','#9a7428']];
+const box=document.createElement('div');box.className='row';
+themes.forEach(([name,c])=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.className='btn';b.style.background=c;b.onclick=()=>{$('#color').value=c;[...box.children].forEach(x=>x.style.outline='');b.style.outline='3px solid var(--ink)'};box.append(b)});
+$('#color').closest('.grid').after(box);
+const qr=document.createElement('div');qr.style.cssText='text-align:center;margin-top:14px';$('#saveMsg').after(qr);
+new MutationObserver(()=>{qr.replaceChildren();if(!link||!$('#saveMsg').textContent.includes(link)||!window.QRCode)return;
+const tmp=document.createElement('div');new QRCode(tmp,{text:link,width:480,height:480});const c=document.createElement('canvas');c.width=c.height=540;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,540,540);x.drawImage(tmp.querySelector('canvas'),30,30);
+const img=new Image();img.src=c.toDataURL('image/png');img.alt='QR code للهدية';img.style.cssText='width:220px;border-radius:12px';
+const a=document.createElement('a');a.href=img.src;a.download='gift-qr.png';a.textContent='تحميل الـ QR';a.className='btn';a.style.cssText='display:inline-block;text-decoration:none;margin-top:8px';
+qr.append(img,document.createElement('br'),a)}).observe($('#saveMsg'),{childList:true,characterData:true,subtree:true});
 </script></body></html>
