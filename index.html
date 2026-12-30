@@ -17,7 +17,7 @@ const photos=sample.photos||[],videos=(sample.videos||[]).slice(0,3);const stack
 let order=photos.map(u=>{const c=document.createElement('div');c.className='photo';const i=new Image();i.src=u;i.alt='صورة من ذكرياتنا';i.draggable=false;c.append(i);stack.append(c);return c}),busy=false;
 const tilt=[0,5,-5,8,-8,3,-3],lay=()=>order.forEach((c,i)=>{c.style.zIndex=order.length-i;c.style.transform='rotate('+tilt[i%7]+'deg)'});lay();
 order.forEach(c=>{c.onpointerdown=e=>{if(c!==order[0]||busy)return;dragX=e.clientX;c.style.transition='none';c.setPointerCapture(e.pointerId)};
-c.onpointermove=e=>{if(dragX===null||c!==order[0])return;const x=e.clientX-dragX;c.style.transform='translateX('+x+'px) rotate('+x/18+'deg)'};
+c.onpointermove=e=>{if(dragX===null||c!==order[0])return;const x=e.clientX-dragX;c.style.transform='translate3d('+x+'px,0,0) rotate('+x/18+'deg)'};
 c.onpointercancel=()=>{dragX=null;c.style.transition='';lay()};
 c.onpointerup=e=>{if(dragX===null||c!==order[0])return;const x=e.clientX-dragX;dragX=null;c.style.transition='';if(order.length<2){lay();return}busy=true;const dir=Math.abs(x)>12?Math.sign(x):1;c.style.transform='translateX('+dir*85+'%) rotate('+dir*14+'deg)';setTimeout(()=>{order.push(order.shift());lay();busy=false},330)}})}
 drawPhotos();
@@ -61,4 +61,4 @@ document.querySelectorAll('#since>*,#since~section h2,.event,footer>*').forEach(
 .seal{background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--deep) 55%,#fff),var(--deep) 65%)}</style><style>html,body{overflow-x:hidden;max-width:100%}
 .stack{width:min(290px,76vw);height:min(362px,95vw)}
 .stack .photo{box-sizing:border-box;background:var(--soft);-webkit-user-select:none;-webkit-touch-callout:none;-webkit-backface-visibility:hidden;will-change:transform}
-.stack .photo img{position:absolute;top:0;left:0;background:transparent}</style></body></html>
+.stack .photo img{position:absolute;top:0;left:0;background:transparent}</style><style>.stack .photo{touch-action:none;will-change:auto;box-shadow:0 4px 12px #8739532e;-webkit-tap-highlight-color:transparent}</style></body></html>
